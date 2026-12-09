@@ -1,11 +1,102 @@
-<!DOCTYPE html>
+
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+    name="description"
+    content="Explore professional courses at WestCoast Education. Develop your skills and take the next step in your career."
+    />
+
+    <link rel="stylesheet" href="./assets/css/colors.css" />
+    <link rel="stylesheet" href="./assets/css/reset.css" />
+    <link rel="stylesheet" href="./assets/css/global.css" />
+    <link rel="stylesheet" href="./assets/css/navbar.css" />
+    <link rel="stylesheet" href="./assets/css/utilities.css" />
+
+    <title>WestCoast Education | Home</title>
 </head>
+
 <body>
-    
+    <header class="site-header">
+    <nav class="navbar" aria-label="Main navigation">
+        <div class="container">
+        <a class="logo" href="./index.html">
+            WestCoast Education
+        </a>
+
+        <ul class="nav-menu">
+            <li>
+            <a class="active" href="./index.html" aria-current="page">
+                Home
+            </a>
+            </li>
+            <li>
+            <a href="./pages/courses/courses.html">
+                Courses
+            </a>
+            </li>
+            <li>
+            <a href="./pages/administration/administration.html">
+                Administration
+            </a>
+            </li>
+        </ul>
+        </div>
+    </nav>
+    </header>
+
+    <main>
+    <section class="hero">
+        <div class="container">
+        <h1>Learn. Develop. Grow.</h1>
+        <p>
+            Discover courses designed to develop your knowledge,
+            strengthen your skills and support your professional growth.
+        </p>
+        <a href="./pages/courses/courses.html" class="btn">
+            Explore our courses
+        </a>
+        </div>
+    </section>
+
+    <section class="about-section">
+    <div class="container">
+        <h2>Welcome to WestCoast Education</h2>
+        <p>
+            We believe that learning is a continuous journey.
+            Explore our courses and find the right opportunity
+            to take your skills to the next level.
+        </p>
+        </div>
+    </section>
+
+    <section class="featured-courses">
+        <div class="container">
+        <h2>Explore our courses</h2>
+        <p>
+            Find a course that matches your interests and ambitions.
+        </p>
+
+        <div id="featured-courses" class="course-list">
+            <!-- Featured courses will be rendered here with JavaScript -->
+        </div>
+
+        <a href="./pages/courses/courses.html" class="btn">
+            View all courses
+        </a>
+        </div>
+    </section>
+    </main>
+
+    <footer class="site-footer">
+    <div class="container">
+        <p>
+        &copy; 2026 WestCoast Education. All rights reserved.
+        </p>
+    </div>
+    </footer>
 </body>
 </html>

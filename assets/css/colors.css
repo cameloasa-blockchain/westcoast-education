@@ -1,0 +1,20 @@
+
+:root {
+    /* Primary colors */
+    --color-primary: hsl(220, 70%, 45%);
+    --color-primary-dark: hsl(220, 70%, 35%);
+    --color-primary-light: hsl(220, 70%, 90%);
+
+    /* Neutral colors */
+    --color-background: hsl(210, 20%, 98%);
+    --color-surface: hsl(0, 0%, 100%);
+    --color-text: hsl(220, 25%, 15%);
+    --color-text-muted: hsl(220, 10%, 45%);
+
+    /* Status colors */
+    --color-success: hsl(145, 55%, 40%);
+    --color-danger: hsl(0, 65%, 50%);
+
+    /* Borders */
+    --color-border: hsl(220, 15%, 88%);
+}
