@@ -7,9 +7,10 @@
     align-items: center;
     background-image:
         linear-gradient(
-            90deg,
-            hsl(220, 25%, 10%, 0.65),
-            hsl(220, 25%, 10%, 0.05)
+        90deg,
+        hsl(220, 25%, 10%, 0.82) 0%,
+        hsl(220, 25%, 10%, 0.55) 45%,
+        hsl(220, 25%, 10%, 0.08) 100%
         ),
         url("../../images/hero-background.png");
     background-size: cover;
