@@ -1,58 +1,53 @@
 
-/* Courses Page */
-.courses-section {
-    padding-block: 3rem;
-}
-
-.page-title {
-    text-align: center;
-    margin-bottom: 0.75rem;
-}
-
-.page-description {
-    text-align: center;
-    color: var(--color-text-muted);
-    margin-bottom: 2.5rem;
-}
-
-/* Courses Grid */
+/* Courses Gallery */
 #courses-list {
     display: grid;
-    grid-template-columns: 1fr;
+    grid-template-columns: repeat(1, 1fr);
     gap: 2rem;
+    margin-block: 3rem;
 }
 
 /* Course Card */
-.course-card {
-    position: relative;
+.card {
     background-color: var(--color-surface);
     border: 1px solid var(--color-border);
     border-radius: 0.75rem;
     overflow: hidden;
 }
 
-.course-card img {
+/* Course Card */
+.card {
+    cursor: pointer;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.card:hover {
+    transform: translateY(-0.25rem);
+    box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.12);
+}
+
+.card img {
     width: 100%;
     aspect-ratio: 3 / 2;
     object-fit: cover;
 }
 
-.course-card-content {
+.card-content {
     padding: 1.5rem;
 }
 
-.course-card h2 {
-    margin-bottom: 0.75rem;
+.card-content {
+    padding: 1.5rem;
 }
 
-.course-card p {
+.card-content p {
     color: var(--color-text-muted);
-    margin-bottom: 0.5rem;
+    margin-bottom: 0.75rem;
+    font-style: italic;
 }
 
-.course-card .btn {
-    display: inline-block;
-    margin-top: 1rem;
+.card-content h2 {
+    margin-bottom: 0.75rem;
 }
 
 /* Responsive Layout */

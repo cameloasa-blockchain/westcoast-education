@@ -1,5 +1,5 @@
 // Course data
-export const courses = [
+const courses = [
     {
         id: 1,
         courseNumber: "WCE-101",
@@ -39,7 +39,7 @@ export const courses = [
 ];
 
 // Customer data
-export const customers = [
+const customers = [
     {
         id: 1,
         customerName: "Anna Svensson",
@@ -57,7 +57,7 @@ export const customers = [
 ];
 
 // Booking data
-export const bookings = [
+const bookings = [
     {
         id: 1,
         courseId: 1,
