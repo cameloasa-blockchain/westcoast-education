@@ -7,49 +7,6 @@
     margin-block: 3rem;
 }
 
-/* Course Card */
-.card {
-    background-color: var(--color-surface);
-    border: 1px solid var(--color-border);
-    border-radius: 0.75rem;
-    overflow: hidden;
-}
-
-/* Course Card */
-.card {
-    cursor: pointer;
-    transition: transform 0.2s ease, box-shadow 0.2s ease;
-}
-
-.card:hover {
-    transform: translateY(-0.25rem);
-    box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.12);
-}
-
-.card img {
-    width: 100%;
-    aspect-ratio: 3 / 2;
-    object-fit: cover;
-}
-
-.card-content {
-    padding: 1.5rem;
-}
-
-.card-content {
-    padding: 1.5rem;
-}
-
-.card-content p {
-    color: var(--color-text-muted);
-    margin-bottom: 0.75rem;
-    font-style: italic;
-}
-
-.card-content h2 {
-    margin-bottom: 0.75rem;
-}
-
 /* Responsive Layout */
 @media (min-width: 48rem) {
     #courses-list {

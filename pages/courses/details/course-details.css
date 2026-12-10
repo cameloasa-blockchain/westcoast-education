@@ -1,0 +1,54 @@
+/* Course Details Section */
+
+.course-details-section {
+    padding-block: 3rem;
+}
+
+.page-title {
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+/* Course Details Card */
+
+#course-details {
+    max-width: 55rem;
+    margin-inline: auto;
+    margin-bottom: 2rem;
+}
+
+/* Course Details Image */
+
+#course-details img {
+    aspect-ratio: 16 / 9;
+}
+
+/* Booking Button */
+
+.booking-btn {
+    display: inline-block;
+    background-color: var(--color-primary);
+    color: var(--color-surface);
+    padding: 0.75rem 1.5rem;
+    border-radius: 0.5rem;
+    font-weight: 600;
+    text-align: center;
+    transition: background-color 0.2s ease;
+}
+
+.booking-btn:hover,
+.booking-btn:focus-visible {
+    background-color: var(--color-primary-dark);
+}
+
+/* Responsive Layout */
+
+@media (max-width: 48rem) {
+    .course-details-section {
+        padding-block: 2rem;
+    }
+
+    #course-details {
+        width: 100%;
+    }
+}
