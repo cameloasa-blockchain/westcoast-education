@@ -47,6 +47,38 @@
     </header>
 
     <main>
+        <section class="search-courses container">
+
+            <!-- Search by title -->
+            <div class="filter">
+                <label for="filter">Search courses</label>
+                <input
+                    type="search"
+                    class="form-input-filter"
+                    id="filter"
+                    placeholder="Search by course title"
+                >
+            </div>
+
+            <!-- Filter by course mode -->
+            <div class="filter">
+                <label for="course-mode">Course mode</label>
+                <select id="course-mode" class="form-input-filter">
+                    <option value="all">All courses</option>
+                    <option value="classroom">Classroom</option>
+                    <option value="distance">Distance</option>
+                </select>
+            </div>
+
+            <!-- Filter popular courses -->
+            <div class="popular-filter">
+                <input type="checkbox" id="popular-filter">
+                <label for="popular-filter">Popular courses only</label>
+            </div>
+
+        </section>
+
+        <!-- Courses section -->
         <section class="courses-section container">
             <h1 class="page-title">Our Courses</h1>
 
@@ -59,6 +91,13 @@
                 <!-- Courses will be rendered here with JavaScript -->
             </div>
         </section>
+
+        <!-- Back navigation -->
+        <div class="back-home">
+            <a href="../../index.html" class="btn">
+                Back to Home
+            </a>
+        </div>
     </main>
 
     <footer class="site-footer">

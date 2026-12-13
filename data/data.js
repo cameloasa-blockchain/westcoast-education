@@ -19,7 +19,7 @@ const courses = [
         days: 4,
         cost: 9900,
         isPopular: true,
-        availableModes: ["classroom", "distance"],
+        availableModes: ["classroom"],
         startDate: "2027-03-15",
         imageUrl: "https://picsum.photos/id/1/600/400",
         description: "Build accessible and responsive websites using semantic HTML and modern CSS."
@@ -77,3 +77,13 @@ const bookings = [
         bookingMode: "distance"
     }
 ];
+
+const getCourse = (id) => {
+    const course = courses.find((course) => course.id === +id);
+
+    return course === undefined ? null : course;
+};
+
+const listAllCourses = () => {
+    return courses;
+};

@@ -1,5 +1,8 @@
 // Get HTML element
-const list = document.querySelector('#courses-list');
+const coursesListElement = document.querySelector('#courses-list');
+const searchInput = document.querySelector('#filter');
+const courseModeSelect = document.querySelector('#course-mode');
+const popularFilter = document.querySelector('#popular-filter');
 
 // Initialize app
 const initApp = () => {
@@ -15,7 +18,7 @@ const loadCourses = () => {
 const displayCourses = (courseList) => {
     courseList.forEach((course) => {
         const card = createCard(course);
-        list.appendChild(card);
+        coursesListElement.appendChild(card);
     });
 };
 
@@ -48,12 +51,10 @@ const createCard = (course) => {
 };
 
 // Create course image
-const createImage = (imageUrl, alt, id) => {
+const createImage = (imageUrl, alt) => {
     const image = document.createElement('img');
     image.src = imageUrl;
     image.alt = alt;
-    image.id = id;
-
     return image;
 };
 
@@ -69,5 +70,30 @@ const addCourseClickHandler = (card, url) => {
     });
 };
 
+const handleSearch = () => {
+    const searchTerm = searchInput.value.toLowerCase()
+    const selectedMode = courseModeSelect.value;
+    const popularOnly = popularFilter.checked;
+
+    const courseList = listAllCourses();
+
+    const filteredCourses = courseList.filter((course) => {
+    return (
+        course.title.toLowerCase().includes(searchTerm) &&
+        (selectedMode === 'all' || course.availableModes.includes(selectedMode)) &&
+        (!popularOnly || course.isPopular === true)
+    );
+});
+    
+    coursesListElement.replaceChildren();
+    displayCourses(filteredCourses);
+    console.log(filteredCourses)
+}
+
+
 // Load HTML document
 document.addEventListener('DOMContentLoaded', initApp);
+searchInput.addEventListener('input', handleSearch);
+courseModeSelect.addEventListener('change', handleSearch)
+popularFilter.addEventListener('change', handleSearch)
+

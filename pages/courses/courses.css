@@ -1,9 +1,71 @@
-
 /* Courses Gallery */
 #courses-list {
     display: grid;
     grid-template-columns: repeat(1, 1fr);
     gap: 2rem;
+    margin-block: 3rem;
+}
+
+/* Search and Filters */
+.search-courses {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    gap: 1.5rem;
+}
+
+.filter {
+    flex: 1;
+    min-width: 12rem;
+}
+
+/* Input and Select Labels */
+.filter label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-size: 1rem;
+    font-weight: 600;
+}
+
+/* Input and Select */
+.form-input-filter {
+    width: 100%;
+    padding: 0.75rem 1rem;
+    border: 1px solid var(--color-border);
+    border-radius: 0.5rem;
+    background-color: var(--color-surface);
+    color: var(--color-text);
+    font: inherit;
+}
+
+.form-input-filter:focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+}
+
+/* Popular Checkbox */
+.popular-filter {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.popular-filter label {
+    margin-bottom: 0;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.popular-filter input {
+    accent-color: var(--color-primary);
+    width: 1rem;
+    height: 1rem;
+    cursor: pointer;
+}
+
+/* Back to Home */
+.back-home {
+    text-align: center;
     margin-block: 3rem;
 }
 
