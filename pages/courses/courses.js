@@ -1,4 +1,13 @@
-// Get HTML element
+
+import { getAllCourses } from "../../data/data.js";
+import {
+    createCard,
+    createCardContent,
+    createImage,
+    addCourseClickHandler
+} from "../../js/scripts.js";
+
+// Get HTML elements
 const coursesListElement = document.querySelector('#courses-list');
 const searchInput = document.querySelector('#filter');
 const courseModeSelect = document.querySelector('#course-mode');
@@ -7,93 +16,66 @@ const popularFilter = document.querySelector('#popular-filter');
 // Initialize app
 const initApp = () => {
     loadCourses();
+    addEventListeners();
 };
 
 // Load courses from data
 const loadCourses = () => {
-    displayCourses(courses);
+    const courseList = getAllCourses();
+    displayCourses(courseList);
 };
 
 // Display courses
 const displayCourses = (courseList) => {
+    coursesListElement.replaceChildren();
+
     courseList.forEach((course) => {
-        const card = createCard(course);
+        const card = createCourseCard(course);
         coursesListElement.appendChild(card);
     });
 };
 
 // Create course card
-const createCard = (course) => {
-    const card = document.createElement('article');
-    card.classList.add('card');
+const createCourseCard = (course) => {
+    const card = createCard();
     card.setAttribute('id', course.id);
+
+    const image = createImage(course.imageUrl, course.title);
+    const cardContent = createCardContent(course);
 
     addCourseClickHandler(card, './details/course-details.html');
 
-    const image = createImage(course.imageUrl, course.title);
-
-    const content = document.createElement('div');
-    content.classList.add('card-content');
-
-    const title = document.createElement('h2');
-    title.textContent = course.title;
-
-    const description = document.createElement('p');
-    description.textContent = course.description;
-
-    content.appendChild(title);
-    content.appendChild(description);
-
     card.appendChild(image);
-    card.appendChild(content);
+    card.appendChild(cardContent);
 
     return card;
 };
 
-// Create course image
-const createImage = (imageUrl, alt) => {
-    const image = document.createElement('img');
-    image.src = imageUrl;
-    image.alt = alt;
-    return image;
-};
-
-// Add click handler to a course card
-const addCourseClickHandler = (card, url) => {
-
-    // Get course ID from card
-    const id = card.getAttribute('id');
-
-    // Add click event
-    card.addEventListener('click', () => {
-        location.href = `${url}?courseId=${id}`;
-    });
-};
-
+// Handle course search and filters
 const handleSearch = () => {
-    const searchTerm = searchInput.value.toLowerCase()
+    const searchTerm = searchInput.value.toLowerCase();
     const selectedMode = courseModeSelect.value;
     const popularOnly = popularFilter.checked;
 
-    const courseList = listAllCourses();
+    const courseList = getAllCourses();
 
     const filteredCourses = courseList.filter((course) => {
-    return (
-        course.title.toLowerCase().includes(searchTerm) &&
-        (selectedMode === 'all' || course.availableModes.includes(selectedMode)) &&
-        (!popularOnly || course.isPopular === true)
-    );
-});
-    
-    coursesListElement.replaceChildren();
-    displayCourses(filteredCourses);
-    console.log(filteredCourses)
-}
+        return (
+            course.title.toLowerCase().includes(searchTerm) &&
+            (selectedMode === 'all' || course.availableModes.includes(selectedMode)) &&
+            (!popularOnly || course.isPopular === true)
+        );
+    });
 
+    displayCourses(filteredCourses);
+};
+
+// Add event listeners
+const addEventListeners = () => {
+    searchInput.addEventListener('input', handleSearch);
+    courseModeSelect.addEventListener('change', handleSearch);
+    popularFilter.addEventListener('change', handleSearch);
+};
 
 // Load HTML document
 document.addEventListener('DOMContentLoaded', initApp);
-searchInput.addEventListener('input', handleSearch);
-courseModeSelect.addEventListener('change', handleSearch)
-popularFilter.addEventListener('change', handleSearch)
-

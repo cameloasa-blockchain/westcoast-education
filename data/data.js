@@ -4,8 +4,8 @@ const courses = [
         id: 1,
         courseNumber: "WCE-101",
         title: "Modern JavaScript & DOM Foundations",
-        days: 5,
-        cost: 12900,
+        months: 5,
+        price: 12900,
         isPopular: true,
         availableModes: ["classroom", "distance"],
         startDate: "2027-02-10",
@@ -16,8 +16,8 @@ const courses = [
         id: 2,
         courseNumber: "WCE-102",
         title: "Semantic HTML5, CSS Grid & Accessibility",
-        days: 4,
-        cost: 9900,
+        months: 4,
+        price: 9900,
         isPopular: true,
         availableModes: ["classroom"],
         startDate: "2027-03-15",
@@ -28,8 +28,8 @@ const courses = [
         id: 3,
         courseNumber: "WCE-103",
         title: "TypeScript for Web Developers",
-        days: 3,
-        cost: 8500,
+        months: 3,
+        price: 8500,
         isPopular: false,
         availableModes: ["distance"],
         startDate: "2027-04-12",
@@ -78,12 +78,12 @@ const bookings = [
     }
 ];
 
-const getCourse = (id) => {
+export const getCourse = (id) => {
     const course = courses.find((course) => course.id === +id);
 
     return course === undefined ? null : course;
 };
 
-const listAllCourses = () => {
+export const getAllCourses = () => {
     return courses;
 };

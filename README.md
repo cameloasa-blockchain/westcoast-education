@@ -30,22 +30,60 @@ A web application for presenting courses and managing course bookings. The proje
 ## Project Structure
 
 ```text
+
 westcoast-education/
+│
 ├── assets/
 │   ├── css/
+│   │   ├── colors.css
+│   │   ├── reset.css
+│   │   ├── global.css
+│   │   ├── components.css
+│   │   └── utilities.css
+│   │
 │   └── js/
+│
 ├── data/
-│   ├── courses.js
-│   ├── customers.js
-│   └── bookings.js
+│   ├── data.js
+│   └── storage.js
+│
 ├── images/
+│
 ├── pages/
 │   ├── courses/
+│   │   ├── courses.html
+│   │   ├── courses.css
+│   │   ├── courses.js
+│   │   │
 │   │   └── details/
+│   │       ├── course-details.html
+│   │       ├── course-details.css
+│   │       └── course-details.js
+│   │
+│   ├── login/
+│   │   ├── login.html
+│   │   ├── login.css
+│   │   └── login.js
+│   │
+│   ├── register/
+│   │   ├── register.html
+│   │   ├── register.css
+│   │   └── register.js
+│   │
+│   ├── booking/
+│   │   ├── booking.html
+│   │   ├── booking.css
+│   │   └── booking.js
+│   │
 │   └── administration/
+│       ├── administration.html
+│       ├── administration.css
+│       └── administration.js
+│
 ├── index.html
 ├── .gitignore
 └── README.md
+
 ```
 
 ## Getting Started

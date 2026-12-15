@@ -1,0 +1,76 @@
+// Create course image
+export const createImage = (imageUrl, alt) => {
+    const image = document.createElement('img');
+    image.src = imageUrl;
+    image.alt = alt;
+    return image;
+};
+
+// Create course card
+// Create course card
+export const createCard = () => {
+    const card = document.createElement('article');
+    card.classList.add('card');
+
+    return card;
+};
+
+// Create course card content
+export const createCardContent = (course) => {
+
+    const courseContent = document.createElement('div');
+    courseContent.classList.add('card-content');
+
+    const title = document.createElement('h2');
+    title.textContent = course.title;
+
+    const description = document.createElement('p');
+    description.textContent = course.description;
+
+    courseContent.appendChild(title);
+    courseContent.appendChild(description);
+
+    return courseContent;
+};
+
+// Create course information
+export const createCourseInfo = (course) => {
+
+    const courseInfo = document.createElement('div');
+    courseInfo.classList.add('card-info');
+
+    const courseNumber = document.createElement('p');
+    courseNumber.textContent = `Course number: ${course.courseNumber}`;
+
+    const duration = document.createElement('p');
+    duration.textContent = `Duration: ${course.months} months`;
+
+    const price = document.createElement('p');
+    price.textContent = `Price: ${course.price} SEK`;
+
+    const availableModes = document.createElement('p');
+    availableModes.textContent = `Available modes: ${course.availableModes.join(', ')}`;
+
+    const startDate = document.createElement('p');
+    startDate.textContent = `Start date: ${course.startDate}`;
+
+    courseInfo.appendChild(courseNumber);
+    courseInfo.appendChild(duration);
+    courseInfo.appendChild(price);
+    courseInfo.appendChild(availableModes);
+    courseInfo.appendChild(startDate);
+
+    return courseInfo;
+};
+
+// Add click handler to a course card
+export const addCourseClickHandler = (card, url) => {
+
+    // Get course ID from card
+    const id = card.getAttribute('id');
+
+    // Add click event
+    card.addEventListener('click', () => {
+        location.href = `${url}?courseId=${id}`;
+    });
+};
