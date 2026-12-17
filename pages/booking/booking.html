@@ -17,7 +17,7 @@
     <!-- JavaScript files -->
     <script type="module" src="./booking.js" defer></script>
 
-    <title>WestCoast Education | Courses</title>
+    <title>WestCoast Education |  Booking</title>
 </head>
 <body>
 
@@ -30,43 +30,54 @@
 
                 <ul class="nav-menu">
                     <li><a href="../../index.html">Home</a></li>
-                    <li>
-                        <a href="./courses.html" class="active" aria-current="page">
-                            Courses
-                        </a>
-                    </li>
-                    <li>
-                        <a href="../login/login.html">
-                            Login
-                        </a>
-                    </li>
+                    <li><a href="../login/login.html">Login</a></li>
                 </ul>
             </div>
         </nav>
     </header>
 
     <main>
-        
+
+        <section class="booking-section container ">
+            <h1>Complete Your Booking</h1>
+            <p>Choose your preferred course format and confirm your booking.</p>
+
+            <!-- Course summary -->
+            <div id="course-summary">
+                <!-- Course information will be displayed here -->
+            </div>
+
+            <!-- Booking form -->
+            <form id="booking-form">
+                <fieldset>
+                    <legend>Choose your course format</legend>
+
+                    <div id="booking-modes">
+                        <!-- Available booking modes will be displayed here -->
+                    </div>
+                </fieldset>
+
+                <button type="submit" class="btn">
+                    Confirm Booking
+                </button>
+            </form>
+        </section>
+
         <!-- Back navigation -->
-        <div class="back-to-course-details">
+            <div class="back-to-course-details">
 
-            <a id="back-to-course-details" class="btn">
-                Back to course details
-            </a>
-        </div>
+                <a id="back-to-course-details" class="btn">
+                    Back to course details
+                </a>
+            </div>
     </main>
-
+        
     <footer class="site-footer">
         <div class="container">
             <nav class="footer-nav" aria-label="Footer navigation">
                 <ul>
                     <li><a href="../../index.html">Home</a></li>
-                    <li><a href="./courses.html">Courses</a></li>
-                    <li>
-                        <a href="../login/login.html">
-                            Login
-                        </a>
-                    </li>
+                    <li><a href="../login/login.html">Login</a></li>
                 </ul>
             </nav>
 

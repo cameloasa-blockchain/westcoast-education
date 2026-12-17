@@ -1,5 +1,5 @@
 // Course data
-const courses = [
+let courses = [
     {
         id: 1,
         courseNumber: "WCE-101",
@@ -39,7 +39,7 @@ const courses = [
 ];
 
 // Customer data
-const customers = [
+let customers = [
     {
         id: 1,
         customerName: "Anna Svensson",
@@ -57,7 +57,7 @@ const customers = [
 ];
 
 // Booking data
-const bookings = [
+let bookings = [
     {
         id: 1,
         courseId: 1,
@@ -89,6 +89,19 @@ export const getAllCourses = () => {
     return courses;
 };
 
+export const addCourse = (course) => {
+
+    const newId = courses.length +1
+    course.id = newId
+    courses.push(course)
+}
+
+export const setCourses = (savedCourses) => {
+    if (savedCourses !== null) {
+        courses = savedCourses;
+    }
+};
+
 //customers
 export const getAllCustomers = () => {
     return customers
@@ -117,6 +130,12 @@ export const addCustomer = (customer) => {
     customers.push(customer)
 }
 
+export const setCustomers = (savedCustomers) => {
+    if (savedCustomers !== null) {
+        customers = savedCustomers;
+    }
+};
+
 //bookings
 export const getAllBookings = () => {
     return bookings
@@ -128,9 +147,16 @@ export const getBooking = (id) => {
 
     return booking === undefined ? null : booking
 }
+
 export const addBooking = (booking) => {
 
     const newId = bookings.length +1
     booking.id = newId
     bookings.push(booking)
 }
+
+export const setBookings = (savedBookings) => {
+    if (savedBookings !== null) {
+        bookings = savedBookings;
+    }
+};

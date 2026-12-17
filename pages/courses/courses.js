@@ -1,11 +1,13 @@
+import { getAllCourses } from '../../data/data.js';
 
-import { getAllCourses } from "../../data/data.js";
+import { initializeData } from '../../js/init.js';
+
 import {
     createCard,
     createCardContent,
     createImage,
     addCourseClickHandler
-} from "../../js/scripts.js";
+} from '../../js/scripts.js';
 
 // Get HTML elements
 const coursesListElement = document.querySelector('#courses-list');
@@ -15,12 +17,13 @@ const popularFilter = document.querySelector('#popular-filter');
 
 // Initialize app
 const initApp = () => {
-    loadCourses();
+    initializeData();
+    displayCourseList();
     addEventListeners();
 };
 
 // Load courses from data
-const loadCourses = () => {
+const displayCourseList  = () => {
     const courseList = getAllCourses();
     displayCourses(courseList);
 };

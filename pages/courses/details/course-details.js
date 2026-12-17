@@ -5,11 +5,15 @@ import {
     createImage
 } from "../../../js/scripts.js";
 
+import { initializeData } from '../../../js/init.js';
+
 // Get HTML element
 const courseDetailsElement = document.querySelector('#course-details');
 
 // Initialize app
 const initApp = () => {
+
+    initializeData();
     const courseId = location.search.split('=')[1];
     const course = getCourse(courseId);
 
