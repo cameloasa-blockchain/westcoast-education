@@ -78,6 +78,7 @@ const bookings = [
     }
 ];
 
+//course
 export const getCourse = (id) => {
     const course = courses.find((course) => course.id === +id);
 
@@ -87,3 +88,49 @@ export const getCourse = (id) => {
 export const getAllCourses = () => {
     return courses;
 };
+
+//customers
+export const getAllCustomers = () => {
+    return customers
+}
+
+export const getCustomerByEmail = (email) => {
+
+    const customer = customers.find((customer) => customer.email === email)
+
+    return customer === undefined ? null : customer
+
+}
+
+export const getCustomer = (id) => {
+
+    const customer = customers.find((customer) => customer.id === +id )
+
+    return customer === undefined ? null : customer
+
+}
+
+export const addCustomer = (customer) => {
+
+    const newId = customers.length +1
+    customer.id = newId
+    customers.push(customer)
+}
+
+//bookings
+export const getAllBookings = () => {
+    return bookings
+}	
+
+export const getBooking = (id) => {
+
+    const booking = bookings.find((booking) => booking.id === +id)
+
+    return booking === undefined ? null : booking
+}
+export const addBooking = (booking) => {
+
+    const newId = bookings.length +1
+    booking.id = newId
+    bookings.push(booking)
+}

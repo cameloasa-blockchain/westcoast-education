@@ -35,6 +35,17 @@
     margin-top: 1.5rem;
 }
 
+/* Booking Button */
+
+.btn-booking {
+    background-color: var(--color-success);
+}
+
+.btn-booking:hover,
+.btn-booking:focus-visible {
+    background-color: hsl(145, 55%, 32%);
+}
+
 /* Responsive Layout */
 
 @media (max-width: 48rem) {
