@@ -45,14 +45,16 @@ let customers = [
         customerName: "Anna Svensson",
         billingAddress: "Storgatan 10, Växjö",
         email: "anna@example.com",
-        mobile: "0701234567"
+        mobile: "0701234567",
+        password: "demo123"
     },
     {
         id: 2,
         customerName: "Erik Johansson",
         billingAddress: "Kungsgatan 5, Kalmar",
         email: "erik@example.com",
-        mobile: "0709876543"
+        mobile: "0709876543",
+        password: "demo456"
     }
 ];
 

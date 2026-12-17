@@ -63,6 +63,23 @@
     margin-top: 1.5rem;
 }
 
+/* Booking confirmation */
+.booking-confirmation {
+    padding: 2rem;
+    margin-top: 2rem;
+    text-align: center;
+    background-color: var(--color-primary-light);
+    border-radius: 0.75rem;
+}
+
+.booking-confirmation h2 {
+    margin-bottom: 0.75rem;
+}
+
+.booking-confirmation p {
+    margin-bottom: 1.5rem;
+}
+
 /* Back navigation */
 
 .back-to-course-details {

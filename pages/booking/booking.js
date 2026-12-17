@@ -2,7 +2,8 @@ import {
     getCourse,
     getCustomer,
     getAllBookings,
-    addBooking
+    addBooking,
+    setBookings
 } from '../../data/data.js';
 
 import { initializeData } from '../../js/init.js';
@@ -24,7 +25,16 @@ const backButtonElement = document.querySelector('#back-to-course-details');
 const initApp = () => {
     initializeData();
 
-    const courseId = location.search.split('=')[1];
+    const customerId = localStorage.getItem('customerId');
+    const customer = getCustomer(customerId);
+
+    if (!customer) {
+        const courseId = new URLSearchParams(location.search).get('courseId');
+        location.href = `../login/login.html?courseId=${courseId}`;
+        return;
+    }
+
+    const courseId = new URLSearchParams(location.search).get('courseId');
     const course = getCourse(courseId);
 
     if (!course) {
@@ -97,11 +107,11 @@ const handleBooking = (event) => {
     'input[name="bookingMode"]:checked'
     );
 
-    const bookingMode = selectedMode.value;
-
-    if (!bookingMode) {
+    if (!selectedMode) {
         return;
     }
+
+    const bookingMode = selectedMode.value;
 
     const courseId = location.search.split('=')[1];
 
@@ -111,21 +121,60 @@ const handleBooking = (event) => {
         bookingMode
     };
 
+    const previousBookings = [...getAllBookings()];
     addBooking(newBooking);
-    saveBookings(getAllBookings());
+
+    try {
+        saveBookings(getAllBookings());
+    } catch (error) {
+        setBookings(previousBookings);
+        console.error('Unable to save booking to Local Storage.', error);
+        displayBookingError();
+        return;
+    }
 
     displayBookingConfirmation();
 };
 
+// Display booking save error
+const displayBookingError = () => {
+    let errorMessage = bookingFormElement.querySelector('.booking-error');
+
+    if (!errorMessage) {
+        errorMessage = document.createElement('p');
+        errorMessage.classList.add('booking-error');
+        errorMessage.setAttribute('role', 'alert');
+        bookingFormElement.prepend(errorMessage);
+    }
+
+    errorMessage.textContent =
+        'Your booking could not be saved. Please try again.';
+};
+
 // Display booking confirmation
 const displayBookingConfirmation = () => {
+    bookingFormElement.hidden = true;
+
+    const confirmationMessage = document.createElement('div');
+    confirmationMessage.classList.add('booking-confirmation');
+
+    const title = document.createElement('h2');
+    title.textContent = 'Booking confirmed!';
+
     const message = document.createElement('p');
-    message.textContent = 'Your booking has been confirmed!';
-    message.classList.add('text-muted');
+    message.textContent =
+        'Congratulations! Your course has been successfully booked.';
 
-    bookingFormElement.after(message);
+    const coursesLink = document.createElement('a');
+    coursesLink.href = '../courses/courses.html';
+    coursesLink.classList.add('btn');
+    coursesLink.textContent = 'Explore more courses';
 
-    bookingFormElement.querySelector('button').disabled = true;
+    confirmationMessage.appendChild(title);
+    confirmationMessage.appendChild(message);
+    confirmationMessage.appendChild(coursesLink);
+
+    bookingFormElement.after(confirmationMessage);
 };
 
 // Add event listeners
