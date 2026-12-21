@@ -1,5 +1,6 @@
 import {
-    getCustomerByEmail
+    getCustomerByEmail,
+    getAdminByEmail
 } from '../../data/data.js';
 
 import {displayErrorMessage} from '../../js/scripts.js'
@@ -15,6 +16,7 @@ const initApp = () => {
     addEventListeners();
 };
 
+
 // Handle login
 const handleLogin = (event) => {
     event.preventDefault();
@@ -22,6 +24,18 @@ const handleLogin = (event) => {
     const email = loginFormElement.querySelector('#email').value.trim();
     const password = loginFormElement.querySelector('#password').value;
 
+    // Check admin credentials
+    const admin = getAdminByEmail(email);
+
+    if (admin && admin.password === password) {
+        localStorage.removeItem('customerId');
+        localStorage.setItem('userRole', admin.role);
+
+        location.href = '../administration/administration.html';
+        return;
+    }
+
+    // Check customer credentials
     const customer = getCustomerByEmail(email);
 
     if (!customer || customer.password !== password) {
@@ -29,8 +43,9 @@ const handleLogin = (event) => {
         return;
     }
 
-    // Save logged-in customer ID
+    // Save logged-in customer information
     localStorage.setItem('customerId', customer.id);
+    localStorage.setItem('userRole', customer.role);
 
     // Get course ID from URL
     const courseId = location.search.split('=')[1];
@@ -42,6 +57,7 @@ const handleLogin = (event) => {
 
     location.href = '../my-page/my-page.html';
 };
+
 
 // Display login error
 const displayLoginError = () => {

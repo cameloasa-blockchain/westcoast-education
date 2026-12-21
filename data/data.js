@@ -46,7 +46,8 @@ let customers = [
         billingAddress: "Storgatan 10, Växjö",
         email: "anna@example.com",
         mobile: "0701234567",
-        password: "demo123"
+        password: "demo123",
+        role: "customer"
     },
     {
         id: 2,
@@ -54,9 +55,18 @@ let customers = [
         billingAddress: "Kungsgatan 5, Kalmar",
         email: "erik@example.com",
         mobile: "0709876543",
-        password: "demo456"
+        password: "demo456",
+        role: "customer"
     }
 ];
+
+// Admin data
+const admin = {
+    id: 1,
+    email: "admin@westcoast.com",
+    password: "admin123",
+    role: "admin"
+};
 
 // Booking data
 let bookings = [
@@ -83,7 +93,6 @@ let bookings = [
 //courses
 export const getCourse = (id) => {
     const course = courses.find((course) => course.id === +id);
-
     return course === undefined ? null : course;
 };
 
@@ -92,7 +101,6 @@ export const getAllCourses = () => {
 };
 
 export const addCourse = (course) => {
-
     const newId = courses.length +1;
     course.id = newId;
     courses.push(course);
@@ -110,23 +118,18 @@ export const getAllCustomers = () => {
 }
 
 export const getCustomerByEmail = (email) => {
-
     const customer = customers.find((customer) => customer.email === email);
-
     return customer === undefined ? null : customer;
 
 }
 
 export const getCustomer = (id) => {
-
     const customer = customers.find((customer) => customer.id === +id );
-
     return customer === undefined ? null : customer;
 
 }
 
 export const addCustomer = (customer) => {
-
     const newId = customers.length +1;
     customer.id = newId;
     customers.push(customer);
@@ -138,20 +141,22 @@ export const setCustomers = (savedCustomers) => {
     }
 };
 
+// Get admin by email
+export const getAdminByEmail = (email) => {
+    return admin.email === email ? admin : null;
+};
+
 //bookings
 export const getAllBookings = () => {
     return bookings;
 }	
 
 export const getBooking = (id) => {
-
     const booking = bookings.find((booking) => booking.id === +id);
-
     return booking === undefined ? null : booking;
 }
 
 export const addBooking = (booking) => {
-
     const newId = bookings.length +1;
     booking.id = newId;
     bookings.push(booking);

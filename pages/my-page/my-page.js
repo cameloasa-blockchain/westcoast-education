@@ -4,6 +4,8 @@ import {
     getCourse
 } from '../../data/data.js';
 
+import { handleLogout } from '../../js/scripts.js';
+
 import { initializeData } from '../../js/init.js';
 
 // Get HTML elements
@@ -101,15 +103,11 @@ const displayCustomerBookings = (customerId) => {
     });
 };
 
-// Handle logout
-const handleLogout = () => {
-    localStorage.removeItem('customerId');
-    location.href = '../login/login.html';
-};
-
 // Add event listeners
 const addEventListeners = () => {
-    logoutButtonElement.addEventListener('click', handleLogout);
+    logoutButtonElement.addEventListener('click', () => {
+        handleLogout('../login/login.html');
+    });
 };
 
 // Load HTML document

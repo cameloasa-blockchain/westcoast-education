@@ -93,3 +93,11 @@ export const displayErrorMessage = (
 
     errorMessage.textContent = message;
 };
+
+// Handle logout
+export const handleLogout = (loginUrl) => {
+    localStorage.removeItem('customerId');
+    localStorage.removeItem('userRole');
+
+    location.href = loginUrl;
+};
