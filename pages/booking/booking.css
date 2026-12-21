@@ -80,6 +80,23 @@
     margin-bottom: 1.5rem;
 }
 
+/* My Page navigation */
+
+.go-to-my-page {
+    margin-top: 1.5rem;
+    text-align: center;
+}
+
+.go-to-my-page a {
+    color: var(--color-primary);
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.go-to-my-page a:hover {
+    text-decoration: underline;
+}
+
 /* Back navigation */
 
 .back-to-course-details {

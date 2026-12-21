@@ -29,12 +29,12 @@ const initApp = () => {
     const customer = getCustomer(customerId);
 
     if (!customer) {
-        const courseId = new URLSearchParams(location.search).get('courseId');
+        const courseId = location.search.split('=')[1];
         location.href = `../login/login.html?courseId=${courseId}`;
         return;
     }
 
-    const courseId = new URLSearchParams(location.search).get('courseId');
+    const courseId = location.search.split('=')[1];
     const course = getCourse(courseId);
 
     if (!course) {
@@ -133,7 +133,7 @@ const handleBooking = (event) => {
         return;
     }
 
-    displayBookingConfirmation();
+    displayBookingConfirmation(getCourse(courseId), bookingMode);
 };
 
 // Display booking save error
@@ -152,7 +152,7 @@ const displayBookingError = () => {
 };
 
 // Display booking confirmation
-const displayBookingConfirmation = () => {
+const displayBookingConfirmation = (course, bookingMode) => {
     bookingFormElement.hidden = true;
 
     const confirmationMessage = document.createElement('div');
@@ -163,16 +163,42 @@ const displayBookingConfirmation = () => {
 
     const message = document.createElement('p');
     message.textContent =
-        'Congratulations! Your course has been successfully booked.';
+        'Your booking has been successfully saved.';
+
+    const courseTitle = document.createElement('h3');
+    courseTitle.textContent = course.title;
+
+    const courseNumber = document.createElement('p');
+    courseNumber.textContent = `Course number: ${course.courseNumber}`;
+
+    const duration = document.createElement('p');
+    duration.textContent = `Duration: ${course.months} months`;
+
+    const mode = document.createElement('p');
+    mode.textContent = `Booking mode: ${
+        bookingMode === 'classroom' ? 'Classroom' : 'Distance'
+    }`;
 
     const coursesLink = document.createElement('a');
     coursesLink.href = '../courses/courses.html';
     coursesLink.classList.add('btn');
     coursesLink.textContent = 'Explore more courses';
 
-    confirmationMessage.appendChild(title);
-    confirmationMessage.appendChild(message);
-    confirmationMessage.appendChild(coursesLink);
+    const myPageLink = document.createElement('a');
+    myPageLink.href = '../my-page/my-page.html';
+    myPageLink.classList.add('btn');
+    myPageLink.textContent = 'Go to My Page';
+
+    confirmationMessage.append(
+        title,
+        message,
+        courseTitle,
+        courseNumber,
+        duration,
+        mode,
+        coursesLink,
+        myPageLink
+    );
 
     bookingFormElement.after(confirmationMessage);
 };

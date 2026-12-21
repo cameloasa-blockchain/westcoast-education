@@ -1,29 +1,17 @@
+
 import {
-    getCustomerByEmail,
-    getCustomer
+    getCustomerByEmail
 } from '../../data/data.js';
 
 import { initializeData } from '../../js/init.js';
 
 // Get HTML elements
 const loginFormElement = document.querySelector('#login-form');
-const loginSectionElement = document.querySelector('.login-section');
 
 // Initialize app
 const initApp = () => {
     initializeData();
-    displayLogoutButton();
     addEventListeners();
-};
-
-// Display logout button for authenticated customer
-const displayLogoutButton = () => {
-    const customerId = localStorage.getItem('customerId');
-    const customer = getCustomer(customerId);
-
-    if (customer) {
-        createLogoutButton();
-    }
 };
 
 // Handle login
@@ -51,7 +39,7 @@ const handleLogin = (event) => {
         return;
     }
 
-    location.href = '../courses/courses.html';
+    location.href = '../my-page/my-page.html';
 };
 
 // Display login error
@@ -64,25 +52,8 @@ const displayLoginError = () => {
         loginFormElement.appendChild(errorMessage);
     }
 
-    errorMessage.textContent = 'Invalid email or password. Please try again.';
-};
-
-// Create logout button
-const createLogoutButton = () => {
-    const button = document.createElement('button');
-    button.type = 'button';
-    button.classList.add('btn','btn-logout');
-    button.textContent = 'Log Out';
-
-    button.addEventListener('click', handleLogout);
-
-    loginSectionElement.appendChild(button);
-};
-
-// Handle logout
-const handleLogout = () => {
-    localStorage.removeItem('customerId');
-    location.reload();
+    errorMessage.textContent =
+        'Invalid email or password. Please try again.';
 };
 
 // Add event listeners
