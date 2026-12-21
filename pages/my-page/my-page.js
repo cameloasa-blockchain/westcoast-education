@@ -1,4 +1,3 @@
-
 import {
     getCustomer,
     getAllBookings,

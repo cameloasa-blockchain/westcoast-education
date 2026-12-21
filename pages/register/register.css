@@ -1,0 +1,54 @@
+/* Register page */
+
+.register-section {
+    max-width: 35rem;
+    margin: 0 auto;
+}
+
+.register-section h1 {
+    margin-bottom: 0.75rem;
+    text-align: center;
+}
+
+.register-section > p {
+    margin-bottom: 2rem;
+    text-align: center;
+}
+
+#register-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+}
+
+#register-form .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+#register-form input {
+    width: 100%;
+    padding: 0.75rem;
+    border: 1px solid var(--color-primary);
+    border-radius: 0.4rem;
+}
+
+#register-form .btn {
+    margin-top: 0.5rem;
+}
+
+.register-error {
+    color: var(--color-danger);
+    margin-bottom: 1rem;
+}
+
+.register-section .login-link {
+    margin-top: 1.5rem;
+    text-align: center;
+}
+
+.login-link a {
+    color: var(--color-primary);
+    font-weight: 600;
+}

@@ -11,25 +11,25 @@ export const loadCustomers = () => {
 };
 
 export const saveCourses = (courses) =>{
-    localStorage.setItem('courses', JSON.stringify(courses))
+    localStorage.setItem('courses', JSON.stringify(courses));
 }
 
 export const loadCourses = () => {
-    const savedCourses = localStorage.getItem('courses')
+    const savedCourses = localStorage.getItem('courses');
 
     return savedCourses === null
         ? null
-        : JSON.parse(savedCourses)
+        : JSON.parse(savedCourses);
 }
 
 export const saveBookings = (bookings) =>{
-    localStorage.setItem('bookings', JSON.stringify(bookings))
+    localStorage.setItem('bookings', JSON.stringify(bookings));
 }
 
 export const loadBookings = () => {
-    const savedBookings = localStorage.getItem('bookings')
+    const savedBookings = localStorage.getItem('bookings');
 
     return savedBookings === null
         ? null
-        : JSON.parse(savedBookings)
+        : JSON.parse(savedBookings);
 }

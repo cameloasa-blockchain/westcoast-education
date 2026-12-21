@@ -1,0 +1,117 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Register | WestCoast Education</title>
+
+    <link rel="stylesheet" href="../../assets/css/colors.css">
+    <link rel="stylesheet" href="../../assets/css/reset.css">
+    <link rel="stylesheet" href="../../assets/css/global.css">
+    <link rel="stylesheet" href="../../assets/css/components.css">
+    <link rel="stylesheet" href="../../assets/css/utilities.css">
+    <link rel="stylesheet" href="./register.css">
+
+    <link rel="icon" type="image/svg+xml" href="../../images/favicon.svg">
+
+    <script type="module" src="./register.js" defer></script>
+</head>
+<body>
+
+    <header>
+        <nav class="navbar" aria-label="Main navigation">
+            <div class="container">
+                <a class="logo" href="../../index.html">
+                    WestCoast Education
+                </a>
+
+                <ul class="nav-menu">
+                    <li><a href="../../index.html">Home</a></li>
+                    <li><a href="../courses/courses.html">Courses</a></li>
+                    <li><a href="../login/login.html">Login</a></li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+
+    <main class="container section-spacing">
+
+        <section class="register-section">
+            <h1>Create an Account</h1>
+            <p>Register to book your courses.</p>
+
+            <form id="register-form">
+
+                <div class="form-group">
+                    <label for="customer-name">Customer name</label>
+                    <input
+                        type="text"
+                        id="customer-name"
+                        required
+                        autocomplete="name"
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="billing-address">Billing address</label>
+                    <input
+                        type="text"
+                        id="billing-address"
+                        required
+                        autocomplete="street-address"
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email address</label>
+                    <input
+                        type="email"
+                        id="email"
+                        required
+                        autocomplete="email"
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="mobile">Mobile number</label>
+                    <input
+                        type="tel"
+                        id="mobile"
+                        required
+                        autocomplete="tel"
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input
+                        type="password"
+                        id="password"
+                        required
+                        minlength="6"
+                        autocomplete="new-password"
+                    >
+                </div>
+
+                <button type="submit" class="btn">
+                    Create Account
+                </button>
+
+            </form>
+
+            <p class="login-link">
+                Already have an account?
+                <a href="../login/login.html">Login here</a>
+            </p>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>&copy; 2026 WestCoast Education</p>
+    </footer>
+
+</body>
+</html>

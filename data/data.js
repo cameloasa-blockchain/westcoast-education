@@ -80,7 +80,7 @@ let bookings = [
     }
 ];
 
-//course
+//courses
 export const getCourse = (id) => {
     const course = courses.find((course) => course.id === +id);
 
@@ -93,9 +93,9 @@ export const getAllCourses = () => {
 
 export const addCourse = (course) => {
 
-    const newId = courses.length +1
-    course.id = newId
-    courses.push(course)
+    const newId = courses.length +1;
+    course.id = newId;
+    courses.push(course);
 }
 
 export const setCourses = (savedCourses) => {
@@ -106,30 +106,30 @@ export const setCourses = (savedCourses) => {
 
 //customers
 export const getAllCustomers = () => {
-    return customers
+    return customers;
 }
 
 export const getCustomerByEmail = (email) => {
 
-    const customer = customers.find((customer) => customer.email === email)
+    const customer = customers.find((customer) => customer.email === email);
 
-    return customer === undefined ? null : customer
+    return customer === undefined ? null : customer;
 
 }
 
 export const getCustomer = (id) => {
 
-    const customer = customers.find((customer) => customer.id === +id )
+    const customer = customers.find((customer) => customer.id === +id );
 
-    return customer === undefined ? null : customer
+    return customer === undefined ? null : customer;
 
 }
 
 export const addCustomer = (customer) => {
 
-    const newId = customers.length +1
-    customer.id = newId
-    customers.push(customer)
+    const newId = customers.length +1;
+    customer.id = newId;
+    customers.push(customer);
 }
 
 export const setCustomers = (savedCustomers) => {
@@ -140,21 +140,21 @@ export const setCustomers = (savedCustomers) => {
 
 //bookings
 export const getAllBookings = () => {
-    return bookings
+    return bookings;
 }	
 
 export const getBooking = (id) => {
 
-    const booking = bookings.find((booking) => booking.id === +id)
+    const booking = bookings.find((booking) => booking.id === +id);
 
-    return booking === undefined ? null : booking
+    return booking === undefined ? null : booking;
 }
 
 export const addBooking = (booking) => {
 
-    const newId = bookings.length +1
-    booking.id = newId
-    bookings.push(booking)
+    const newId = bookings.length +1;
+    booking.id = newId;
+    bookings.push(booking);
 }
 
 export const setBookings = (savedBookings) => {
