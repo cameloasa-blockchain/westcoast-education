@@ -50,6 +50,7 @@
                         type="text"
                         id="customer-name"
                         required
+                        minlength="3"
                         autocomplete="name"
                     >
                 </div>
@@ -60,6 +61,7 @@
                         type="text"
                         id="billing-address"
                         required
+                        minlength="5"
                         autocomplete="street-address"
                     >
                 </div>
@@ -80,6 +82,7 @@
                         type="tel"
                         id="mobile"
                         required
+                        pattern="[0-9+\s()-]{10,}"
                         autocomplete="tel"
                     >
                 </div>

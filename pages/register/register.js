@@ -7,6 +7,7 @@ import {
 
 import { initializeData } from '../../js/init.js';
 import { saveCustomers } from '../../data/localStorage.js';
+import {displayErrorMessage} from '../../js/scripts.js'
 
 // Get HTML elements
 const registerFormElement = document.querySelector('#register-form');
@@ -74,17 +75,11 @@ const handleRegistration = (event) => {
 
 // Display registration error
 const displayRegisterError = (message) => {
-    let errorMessage = registerFormElement.querySelector('.register-error');
-
-    if (!errorMessage) {
-        errorMessage = document.createElement('p');
-        errorMessage.classList.add('register-error');
-        errorMessage.setAttribute('role', 'alert');
-
-        registerFormElement.prepend(errorMessage);
-    }
-
-    errorMessage.textContent = message;
+    displayErrorMessage(
+        registerFormElement,
+        'register-error',
+        message
+    );
 };
 
 // Add event listeners

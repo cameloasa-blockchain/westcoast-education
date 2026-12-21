@@ -1,7 +1,8 @@
-
 import {
     getCustomerByEmail
 } from '../../data/data.js';
+
+import {displayErrorMessage} from '../../js/scripts.js'
 
 import { initializeData } from '../../js/init.js';
 
@@ -44,16 +45,11 @@ const handleLogin = (event) => {
 
 // Display login error
 const displayLoginError = () => {
-    let errorMessage = loginFormElement.querySelector('.error-message');
-
-    if (!errorMessage) {
-        errorMessage = document.createElement('p');
-        errorMessage.classList.add('error-message');
-        loginFormElement.appendChild(errorMessage);
-    }
-
-    errorMessage.textContent =
-        'Invalid email or password. Please try again.';
+    displayErrorMessage(
+        loginFormElement,
+        'error-message',
+        'Invalid email or password. Please try again.'
+    );
 };
 
 // Add event listeners

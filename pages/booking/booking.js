@@ -10,7 +10,8 @@ import { initializeData } from '../../js/init.js';
 
 import {
     createCardContent,
-    createCourseInfo
+    createCourseInfo,
+    displayErrorMessage
 } from '../../js/scripts.js';
 
 import { saveBookings } from '../../data/localStorage.js';
@@ -136,19 +137,13 @@ const handleBooking = (event) => {
     displayBookingConfirmation(getCourse(courseId), bookingMode);
 };
 
-// Display booking save error
+// Display booking error
 const displayBookingError = () => {
-    let errorMessage = bookingFormElement.querySelector('.booking-error');
-
-    if (!errorMessage) {
-        errorMessage = document.createElement('p');
-        errorMessage.classList.add('booking-error');
-        errorMessage.setAttribute('role', 'alert');
-        bookingFormElement.prepend(errorMessage);
-    }
-
-    errorMessage.textContent =
-        'Your booking could not be saved. Please try again.';
+    displayErrorMessage(
+        bookingFormElement,
+        'booking-error',
+        'Your booking could not be saved. Please try again.'
+    );
 };
 
 // Display booking confirmation

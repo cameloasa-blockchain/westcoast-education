@@ -74,3 +74,22 @@ export const addCourseClickHandler = (card, url) => {
         location.href = `${url}?courseId=${id}`;
     });
 };
+
+// Display error message
+export const displayErrorMessage = (
+    formElement,
+    className,
+    message
+) => {
+    let errorMessage = formElement.querySelector(`.${className}`);
+
+    if (!errorMessage) {
+        errorMessage = document.createElement('p');
+        errorMessage.classList.add(className);
+        errorMessage.setAttribute('role', 'alert');
+
+        formElement.prepend(errorMessage);
+    }
+
+    errorMessage.textContent = message;
+};
