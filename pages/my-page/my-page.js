@@ -5,7 +5,8 @@ import {
 } from '../../data/data.js';
 
 import { handleLogout,
-        displayCustomerProfile
+        displayCustomerProfile,
+        createBookingCard
 } from '../../js/scripts.js';
 
 import { initializeData } from '../../js/init.js';
@@ -56,28 +57,8 @@ const displayCustomerBookings = (customerId) => {
             return;
         }
 
-        const article = document.createElement('article');
-        article.classList.add('card');
-
-        const title = document.createElement('h3');
-        title.textContent = course.title;
-
-        const courseNumber = document.createElement('p');
-        courseNumber.textContent =
-            `Course number: ${course.courseNumber}`;
-
-        const duration = document.createElement('p');
-        duration.textContent = `Duration: ${course.months} months`;
-
-        const mode = document.createElement('p');
-        mode.textContent = `Booking mode: ${
-            booking.bookingMode === 'classroom'
-                ? 'Classroom'
-                : 'Distance'
-        }`;
-
-        article.append(title, courseNumber, duration, mode);
-        bookingsListElement.appendChild(article);
+        const bookingCard = createBookingCard(booking, course);
+        bookingsListElement.appendChild(bookingCard);
     });
 };
 

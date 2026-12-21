@@ -7,7 +7,6 @@ export const createImage = (imageUrl, alt) => {
 };
 
 // Create course card
-// Create course card
 export const createCard = () => {
     const card = document.createElement('article');
     card.classList.add('card');
@@ -122,4 +121,30 @@ export const displayCustomerProfile = (customer, containerElement) => {
         email,
         mobile
     );
+};
+
+// Create booking card
+export const createBookingCard = (booking, course) => {
+    const article = document.createElement('article');
+    article.classList.add('card');
+
+    const title = document.createElement('h3');
+    title.textContent = course.title;
+
+    const courseNumber = document.createElement('p');
+    courseNumber.textContent = `Course number: ${course.courseNumber}`;
+
+    const duration = document.createElement('p');
+    duration.textContent = `Duration: ${course.months} months`;
+
+    const mode = document.createElement('p');
+    mode.textContent = `Booking mode: ${
+        booking.bookingMode === 'classroom'
+            ? 'Classroom'
+            : 'Distance'
+    }`;
+
+    article.append(title, courseNumber, duration, mode);
+
+    return article;
 };
