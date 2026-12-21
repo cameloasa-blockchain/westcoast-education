@@ -9,6 +9,7 @@ let courses = [
         isPopular: true,
         availableModes: ["classroom", "distance"],
         startDate: "2027-02-10",
+        endDate: "2027-07-10",
         imageUrl: "https://picsum.photos/id/0/600/400",
         description: "Learn modern JavaScript fundamentals and how to interact with the DOM."
     },
@@ -21,6 +22,7 @@ let courses = [
         isPopular: true,
         availableModes: ["classroom"],
         startDate: "2027-03-15",
+        endDate: "2027-07-15",
         imageUrl: "https://picsum.photos/id/1/600/400",
         description: "Build accessible and responsive websites using semantic HTML and modern CSS."
     },
@@ -33,6 +35,7 @@ let courses = [
         isPopular: false,
         availableModes: ["distance"],
         startDate: "2027-04-12",
+        endDate: "2027-07-12",
         imageUrl: "https://picsum.photos/id/2/600/400",
         description: "Discover TypeScript and learn how to write more reliable JavaScript applications."
     }
@@ -101,10 +104,11 @@ export const getAllCourses = () => {
 };
 
 export const addCourse = (course) => {
-    const newId = courses.length +1;
+    const newId = Math.max(...courses.map((course) => course.id)) + 1;
+
     course.id = newId;
     courses.push(course);
-}
+};
 
 export const setCourses = (savedCourses) => {
     if (savedCourses !== null) {

@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Administration | WestCoast Education</title>
+
+    <link rel="icon" href="../../images/favicon.svg">
+
+    <link rel="stylesheet" href="../../assets/css/colors.css">
+    <link rel="stylesheet" href="../../assets/css/reset.css">
+    <link rel="stylesheet" href="../../assets/css/global.css">
+    <link rel="stylesheet" href="../../assets/css/components.css">
+    <link rel="stylesheet" href="../../assets/css/utilities.css">
+
+    <link rel="stylesheet" href="./administration.css">
+
+    <script type="module" src="./administration.js" defer></script>
+</head>
+
+<body>
+
+    <header class="site-header">
+        <nav class="navbar" aria-label="Main navigation">
+            <div class="container">
+                <a href="../../index.html" class="logo">
+                    WestCoast Education
+                </a>
+
+                <ul class="nav-menu">
+                    <li><a href="../../index.html">Home</a></li>
+                    <li><a href="../courses/courses.html">Courses</a></li>
+                    <li>
+                        <button
+                            type="button"
+                            id="logout-button"
+                            class="btn btn-logout"
+                        >
+                            Log Out
+                        </button>
+                    </li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+
+    <main class="container">
+
+        <h1>Administration</h1>
+
+        <section>
+            <h2>Add New Course</h2>
+
+            <form id="course-form">
+                <div class="form-field">
+                    <label for="course-number">Course number</label>
+                    <input
+                        type="text"
+                        id="course-number"
+                        name="courseNumber"
+                        required
+                        minlength="4"
+                    >
+                </div>
+
+                <div class="form-field">
+                    <label for="course-title">Title</label>
+                    <input
+                        type="text"
+                        id="course-title"
+                        name="title"
+                        required
+                        minlength="6"
+                    >
+                </div>
+
+                <div class="form-field">
+                    <label for="course-description">Description</label>
+                    <textarea
+                        id="course-description"
+                        name="description"
+                        rows="4"
+                        required
+                        minlength="7"
+                    ></textarea>
+                </div>
+
+                <div class="form-field">
+                    <label for="course-months">Duration (months)</label>
+                    <input
+                        type="number"
+                        id="course-months"
+                        name="months"
+                        min="1"
+                        step="1"
+                        required
+                    >
+                </div>
+
+                <div class="form-field">
+                    <label for="course-price">Price (SEK)</label>
+                    <input
+                        type="number"
+                        id="course-price"
+                        name="price"
+                        min="1"
+                        step="1"
+                        required
+                    >
+                </div>
+
+                <div class="form-field">
+                    <label for="course-start-date">Start date</label>
+                    <input
+                        type="date"
+                        id="course-start-date"
+                        name="startDate"
+                        required
+                    >
+                </div>
+
+                <div class="form-field">
+                    <label for="course-image">Image URL (optional)</label>
+                    <input
+                        type="url"
+                        id="course-image"
+                        name="imageUrl"
+                    >
+                </div>
+
+                <fieldset>
+                    <legend>Available modes</legend>
+                    <p id="available-modes-help">
+                        Select at least one available mode.
+                    </p>
+                    <label for="classroom">
+                        <input
+                            type="checkbox"
+                            id="classroom"
+                            name="classroom"
+                            value="classroom"
+                            aria-describedby="available-modes-help"
+                        >
+                        Classroom
+                    </label>
+                    <label for="distance">
+                        <input
+                            type="checkbox"
+                            id="distance"
+                            name="distance"
+                            value="distance"
+                            aria-describedby="available-modes-help"
+                        >
+                        Distance
+                    </label>
+                </fieldset>
+
+                <div class="form-field">
+                    <label for="course-popular">
+                        <input
+                            type="checkbox"
+                            id="course-popular"
+                            name="isPopular"
+                            value="popular"
+                        >
+                        Popular course
+                    </label>
+                </div>
+
+                <button type="submit" class="btn">
+                    Add Course
+                </button>
+            </form>
+        </section>
+
+        <section>
+            <h2>Course Registrations</h2>
+
+            <div id="course-registrations">
+                <!-- Courses and their bookings will be displayed here -->
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <nav class="footer-nav" aria-label="Footer navigation">
+                <ul>
+                    <li><a href="../../index.html">Home</a></li>
+                    <li><a href="../courses/courses.html">Courses</a></li>
+                </ul>
+            </nav>
+
+            <p>&copy; 2026 WestCoast Education. All rights reserved.</p>
+        </div>
+    </footer>
+
+</body>
+</html>
