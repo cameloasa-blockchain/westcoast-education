@@ -101,3 +101,25 @@ export const handleLogout = (loginUrl) => {
 
     location.href = loginUrl;
 };
+
+// Display customer profile
+export const displayCustomerProfile = (customer, containerElement) => {
+    const customerName = document.createElement('p');
+    customerName.textContent = `Name: ${customer.customerName}`;
+
+    const address = document.createElement('p');
+    address.textContent = `Billing address: ${customer.billingAddress}`;
+
+    const email = document.createElement('p');
+    email.textContent = `Email: ${customer.email}`;
+
+    const mobile = document.createElement('p');
+    mobile.textContent = `Mobile: ${customer.mobile}`;
+
+    containerElement.append(
+        customerName,
+        address,
+        email,
+        mobile
+    );
+};

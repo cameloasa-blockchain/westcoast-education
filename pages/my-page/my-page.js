@@ -1,10 +1,12 @@
 import {
     getCustomer,
-    getAllBookings,
+    getBookingsByCustomerId,
     getCourse
 } from '../../data/data.js';
 
-import { handleLogout } from '../../js/scripts.js';
+import { handleLogout,
+        displayCustomerProfile
+} from '../../js/scripts.js';
 
 import { initializeData } from '../../js/init.js';
 
@@ -30,38 +32,14 @@ const initApp = () => {
         return;
     }
 
-    displayCustomerProfile(customer);
+    displayCustomerProfile(customer, customerProfileElement);
     displayCustomerBookings(customer.id);
     addEventListeners();
 };
 
-// Display customer profile
-const displayCustomerProfile = (customer) => {
-    const customerName = document.createElement('p');
-    customerName.textContent = `Name: ${customer.customerName}`;
-
-    const address = document.createElement('p');
-    address.textContent = `Billing address: ${customer.billingAddress}`;
-
-    const email = document.createElement('p');
-    email.textContent = `Email: ${customer.email}`;
-
-    const mobile = document.createElement('p');
-    mobile.textContent = `Mobile: ${customer.mobile}`;
-
-    customerProfileElement.append(
-        customerName,
-        address,
-        email,
-        mobile
-    );
-};
-
 // Display customer bookings
 const displayCustomerBookings = (customerId) => {
-    const customerBookings = getAllBookings().filter(
-        (booking) => booking.customerId === customerId
-    );
+    const customerBookings = getBookingsByCustomerId(customerId);
 
     if (customerBookings.length === 0) {
         const message = document.createElement('p');

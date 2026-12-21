@@ -167,3 +167,15 @@ export const setBookings = (savedBookings) => {
         bookings = savedBookings;
     }
 };
+
+export const getBookingsByCustomerId = (customerId) => {
+    return bookings.filter(
+        (booking) => booking.customerId === +customerId
+    );
+};
+
+export const getBookingsByCourseId = (courseId) => {
+    return bookings.filter(
+        (booking) => booking.courseId === +courseId
+    );
+};
