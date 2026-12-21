@@ -26,20 +26,19 @@ const backButtonElement = document.querySelector('#back-to-course-details');
 const initApp = () => {
     initializeData();
 
-    const customerId = localStorage.getItem('customerId');
-    const customer = getCustomer(customerId);
-
-    if (!customer) {
-        const courseId = location.search.split('=')[1];
-        location.href = `../login/login.html?courseId=${courseId}`;
-        return;
-    }
-
     const courseId = location.search.split('=')[1];
     const course = getCourse(courseId);
 
     if (!course) {
         location.href = '../courses/courses.html';
+        return;
+    }
+
+    const customerId = localStorage.getItem('customerId');
+    const customer = getCustomer(customerId);
+
+    if (!customer) {
+        location.href = `../login/login.html?courseId=${courseId}`;
         return;
     }
 
@@ -130,20 +129,17 @@ const handleBooking = (event) => {
     } catch (error) {
         setBookings(previousBookings);
         console.error('Unable to save booking to Local Storage.', error);
-        displayBookingError();
+
+        displayErrorMessage(
+            bookingFormElement,
+            'booking-error',
+            'Your booking could not be saved. Please try again.'
+        );
+
         return;
     }
 
     displayBookingConfirmation(getCourse(courseId), bookingMode);
-};
-
-// Display booking error
-const displayBookingError = () => {
-    displayErrorMessage(
-        bookingFormElement,
-        'booking-error',
-        'Your booking could not be saved. Please try again.'
-    );
 };
 
 // Display booking confirmation

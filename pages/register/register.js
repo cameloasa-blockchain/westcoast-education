@@ -49,7 +49,8 @@ const handleRegistration = (event) => {
         billingAddress,
         email,
         mobile,
-        password
+        password,
+        role: 'customer'
     };
 
     const previousCustomers = [...getAllCustomers()];
